@@ -64,8 +64,15 @@ export async function fetchChannel(url: URL, signal: AbortSignal) {
     fetchDocument(url, {
       signal: signal,
     }),
-    (_) => {
-      console.error("error fetching channel", url.href, _);
+
+    (_: any) => {
+      console.error("error fetching channel", url.href, {
+        status: _?.status,
+        mitigated: _?.response?.headers.get("cf-mitigated"),
+        name: _?.name,
+        message: _?.message,
+      });
+
       return ERRORS["invalid-url"];
     },
   );
@@ -78,15 +85,11 @@ async function fetchDocument(url: URL, init: FetchOptions) {
   });
   // Caller's headers override the defaults
   new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
-  console.log(JSON.stringify(headers.entries()));
-  console.log(headers);
   // Using ofetch because it retries failed requests
   return ofetch(url.href, {
     ...init,
     baseURL: url.origin,
-    headers: {
-      "user-agent": "does-it-rss/1.0 (+https://does-it-rss.com)",
-    },
+    headers,
     parseResponse: (txt) => txt,
   });
 }
