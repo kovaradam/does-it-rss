@@ -78,7 +78,7 @@ async function fetchDocument(url: URL, init: FetchOptions) {
   });
   // Caller's headers override the defaults
   new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
-
+  console.log(headers);
   // Using ofetch because it retries failed requests
   return ofetch(url.href, {
     ...init,
