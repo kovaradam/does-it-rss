@@ -69,14 +69,12 @@ export async function getChannelsFromUrl(
   },
 ): Promise<Result<DefinitionResult[] | null, keyof typeof ERRORS>> {
   const u = (linkUrl: string | URL) => new URL(linkUrl, url);
-
   const href = normalizeHref(url.href);
   if (recursion.level === 4 || recursion.fetched.includes(href)) {
     return err(ERRORS["max-depth"]);
   }
 
   const response = await fetchChannel(url, abortSignal);
-
   if (!response.isOk()) {
     return err(response.error);
   }
@@ -176,7 +174,6 @@ function parseLinksFromHtml(query: ReturnType<typeof getDocumentQuery>) {
   const linkElements = query(RSS_LINK_QUERY).filter(
     (_, e) => e.tagName === "link" || e.tagName === "a",
   );
-
   const links: Array<{ href: string }> = [];
 
   linkElements.each((_, e) => {

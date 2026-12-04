@@ -39,7 +39,7 @@ export async function Page(props: {
             type="submit"
             value="ui"
             class={
-              "items-center block border-b active:scale-97 w-fit mb-8 text-muted-foreground hover:border-transparent"
+              "items-center block border-b active:scale-97 w-fit mb-8 text-muted-foreground hover:border-transparent dark:font-extralight"
             }
             href="/?autofocus=feed"
           >
@@ -47,7 +47,7 @@ export async function Page(props: {
             Go to search
           </a>
           <div class={"text-5xl dark:font-light"}>{heading}</div>
-          <h2 class={"text-muted-foreground dark:font-light"}>
+          <p class={"text-muted-foreground dark:font-extralight"}>
             {feedCount === 0
               ? "No feeds were"
               : feedCount === 1
@@ -61,19 +61,17 @@ export async function Page(props: {
             >
               {resultUrl?.hostname ?? props.result?.urlParam ?? "it"}
             </a>
-          </h2>
+          </p>
 
           <div class={"mt-8 flex flex-col"}>
             <div class="mb-8" style={{ "view-transition-name": "live-area" }}>
               <>
-                <ul class={"divide-y divide-slate-300 dark:divide-slate-700"}>
+                <ul class={"divide-y divide-slate-200 dark:divide-gray-800"}>
                   {props.result.feeds.map((item) => (
                     <li class="py-4 mb-4 w-[80ch] max-w-[90vw] relative">
                       <dl>
                         <dt class={"hidden"}>title</dt>
-                        <dd
-                          class={"sm font-bold dark:font-medium sm:max-w-2/3"}
-                        >
+                        <dd class={"sm font-bold dark:font-light sm:max-w-2/3"}>
                           {item.content.title}
                         </dd>
 
@@ -86,7 +84,7 @@ export async function Page(props: {
                           <dd>
                             <a
                               class={
-                                "inline-block underline hover:no-underline underline-offset-1 wrap-break-word"
+                                "inline-block underline hover:no-underline underline-offset-1 wrap-break-word dark:font-extralight"
                               }
                               href={item.url}
                             >
@@ -96,8 +94,8 @@ export async function Page(props: {
                         </div>
 
                         <dt class={"hidden"}>description</dt>
-                        <dd class={"dark:font-light"}>
-                          {item.content.description || "Description not found"}
+                        <dd class={"dark:font-extralight"}>
+                          {item.content.description}
                         </dd>
                       </dl>
 
@@ -147,7 +145,7 @@ export async function Page(props: {
                 autofocus={props.context.req.query("autofocus") === "feed"}
                 required
               />
-              <p class={"text-muted-foreground -mt-1 dark:font-light"}>
+              <p class={"text-muted-foreground -mt-1 dark:font-extralight"}>
                 Insert a web page URL to scan it for RSS feeds
               </p>
             </div>
@@ -182,7 +180,7 @@ function SubmitButton(
         )}
         <span class={"pt-1"}>{props.children}</span>
         {direction === "right" && (
-          <ArrowRight class="w-6 -ml-5 scale-0 group-hover:ml-0 group-hover:scale-100 transition-all" />
+          <ArrowRight class="w-6 -ml-6 scale-0 group-hover:ml-1 group-hover:scale-100 transition-all" />
         )}
       </>
     ) as string,

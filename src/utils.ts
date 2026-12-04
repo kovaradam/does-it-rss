@@ -73,15 +73,17 @@ export async function fetchChannel(url: URL, signal: AbortSignal) {
 }
 
 async function fetchDocument(url: URL, init: FetchOptions) {
+  const headers = new Headers({
+    "user-agent": "does-it-rss/1.0 (+https://does-it-rss.com)",
+  });
+  // Caller's headers override the defaults
+  new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
+
   // Using ofetch because it retries failed requests
   return ofetch(url.href, {
     ...init,
     baseURL: url.origin,
-    headers: {
-      ...init?.headers,
-      // Some services don't like node
-      "user-agent": "curl",
-    },
+    headers,
     parseResponse: (txt) => txt,
   });
 }
