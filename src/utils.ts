@@ -65,14 +65,8 @@ export async function fetchChannel(url: URL, signal: AbortSignal) {
       signal: signal,
     }),
 
-    (_: any) => {
-      console.error("error fetching channel", url.href, {
-        status: _?.status,
-        mitigated: _?.response?.headers.get("cf-mitigated"),
-        name: _?.name,
-        message: _?.message,
-      });
-
+    (_) => {
+      console.error("error fetching channel", url.href, JSON.stringify(_));
       return ERRORS["invalid-url"];
     },
   );
